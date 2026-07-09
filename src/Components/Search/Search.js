@@ -1,45 +1,101 @@
-
-import React,{useState} from 'react';
-// import {useFirebase} from '../context/Firebase';
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 export default function Search() {
   const navigate = useNavigate();
-// const firebase = useFirebase();
-const [zipval,setZipval]=useState('');
-  const handleSubmit= (e)=>{
+  const [zipval, setZipval] = useState("");
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    let string = "/zip/"+zipval;
-    console.log("Here's my string for link")
-    console.log(string);
-    navigate(string);
-};
-  return <div className='flex mx-36 bg-slate-900 text-white text-2xl py-2  font-serif'>
-  <div className='mx-auto my-4 cursor-pointer'>
-  
-  
-<form onSubmit={handleSubmit} class="flex items-center">   
-    <label for="simple-search" class="sr-only">Search</label>
-    <div class="relative w-full">
-        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-            <svg aria-hidden="true" class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path></svg>
+    navigate("/zip/" + zipval);
+  };
+
+  return (
+    <section className="bg-slate-50 py-16">
+      <div className="max-w-5xl mx-auto px-6">
+
+        <div className="text-center mb-10">
+
+          <h2 className="text-4xl font-bold text-slate-800">
+            Find Your Perfect Companion
+          </h2>
+
+          <p className="text-gray-500 mt-3">
+            Search pets near you using your ZIP code.
+          </p>
+
         </div>
-        
-        <input onChange={(e)=>setZipval(e.target.value)} value={zipval} type="text" id="simple-search" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search by zip code" required/>
-    </div>
-    {/* <a href='/zip'>  */}
-    <button type="submit" class="p-2.5 ml-2 text-sm font-medium text-white bg-blue-700 rounded-lg border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-        <span class="sr-only">Search </span>
-    </button>
-    {/* </a> */}
-</form>
 
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white shadow-xl rounded-2xl p-6 flex flex-col md:flex-row gap-4"
+        >
+          <input
+            value={zipval}
+            onChange={(e) => setZipval(e.target.value)}
+            type="text"
+            placeholder="Enter ZIP Code"
+            required
+            className="flex-1 border rounded-xl px-5 py-4 text-lg outline-none focus:ring-2 focus:ring-blue-500"
+          />
 
-  {/* <i className="fas fa-search-location"></i> */}
-  
-  </div><div className='mx-auto my-4'>|</div>
-  <div className='mx-auto my-4 cursor-pointer'><a href='/dogs'>Find a Dog </a><i className="fas fa-dog"></i></div><div className='mx-auto my-4'>|</div>
-  <div className='mx-auto my-4 cursor-pointer'><a href='/cats'>Find a Cat </a><i className="fas fa-cat"></i></div><div className='mx-auto my-4'>|</div>
-  <div className='mx-auto my-4 cursor-pointer'><a href='/animals'>Find other pets</a></div>
-  </div>;
+          <button
+            type="submit"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition"
+          >
+            Search
+          </button>
+        </form>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+
+          <a
+            href="/dogs"
+            className="bg-white rounded-2xl shadow-lg p-8 text-center hover:-translate-y-2 transition duration-300"
+          >
+            <div className="text-5xl mb-4">🐶</div>
+
+            <h3 className="text-2xl font-bold">
+              Dogs
+            </h3>
+
+            <p className="text-gray-500 mt-2">
+              Browse lovable dogs waiting for a home.
+            </p>
+          </a>
+
+          <a
+            href="/cats"
+            className="bg-white rounded-2xl shadow-lg p-8 text-center hover:-translate-y-2 transition duration-300"
+          >
+            <div className="text-5xl mb-4">🐱</div>
+
+            <h3 className="text-2xl font-bold">
+              Cats
+            </h3>
+
+            <p className="text-gray-500 mt-2">
+              Find playful and affectionate cats.
+            </p>
+          </a>
+
+          <a
+            href="/animals"
+            className="bg-white rounded-2xl shadow-lg p-8 text-center hover:-translate-y-2 transition duration-300"
+          >
+            <div className="text-5xl mb-4">🐰</div>
+
+            <h3 className="text-2xl font-bold">
+              Other Pets
+            </h3>
+
+            <p className="text-gray-500 mt-2">
+              Rabbits, birds and many more.
+            </p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+  );
 }

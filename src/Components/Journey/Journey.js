@@ -1,21 +1,83 @@
-import React from 'react';
-import Dog from '../Journey/dog.jpeg';
+import React from "react";
+import Dog from "../Journey/dog.jpeg";
+
 export default function Journey() {
-  return <div className="grid grid-cols-2  bgdogcolor justify-center items-center">
-    <div >
-        <div className='ml-24 mr-0 '>
-        <img src={Dog} alt="Dog Logo" />
+  const features = [
+    {
+      icon: "🔍",
+      title: "Search Pets",
+      text: "Browse dogs, cats, and other pets near your location using a simple search.",
+    },
+    {
+      icon: "📞",
+      title: "Connect",
+      text: "Contact the shelter or pet owner directly and arrange a safe meet-up.",
+    },
+    {
+      icon: "❤️",
+      title: "Adopt with Love",
+      text: "Complete the adoption process and give a deserving pet a forever home.",
+    },
+    {
+      icon: "🩺",
+      title: "Free Vet Consultation",
+      text: "Receive complimentary guidance to help your new companion settle into their new home.",
+    },
+  ];
+
+  return (
+    <section className="bg-slate-50 py-20">
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14 items-center">
+
+        {/* Left Image */}
+        <div className="flex justify-center">
+          <img
+            src={Dog}
+            alt="Dog"
+            className="rounded-3xl shadow-2xl w-full max-w-lg"
+          />
         </div>
-    </div>
-    <div className='mr-4 ml-0 text-xl'>
-        <div className='text-3xl mt-4 mb-2 font-bold'><i className="fas fa-search"></i> Search Pet</div>
-        <div className='mb-6'>Adopt a dog or cat who's right for you. Simply enter your city above to start your search.</div>
-        <div className='text-3xl mt-4 mb-2 font-bold'><i className="fas fa-phone-volume"></i> Connect</div>
-        <div className='mb-6'>Once you find a pet, click "show number" to get contact info for their pet parent or rescue. Contact them to learn more about how to meet and adopt the pet.</div>
-        <div className='text-3xl mt-4 mb-2 font-bold'><i className="far fa-kiss-wink-heart"></i> AdoptLove</div>
-        <div className='mb-6'>The rescue or pet parents will walk you through their adoption process. Prepare your home for the arrival of your fur baby to help them adjust to their new family.</div>
-        <div className='text-3xl mt-4 mb-2 font-bold'><i className="fas fa-syringe"></i> Free Vet Consultation</div>
-        <div className='mb-6'>ThePetNest will help your pet to settle down in its new home, once you complete the Adoption journey reach out to us for free vet consultation.</div>
-    </div>
-  </div>;
+
+        {/* Right Content */}
+        <div>
+
+          <p className="text-blue-600 font-semibold uppercase tracking-widest">
+            Your Adoption Journey
+          </p>
+
+          <h2 className="text-5xl font-bold text-slate-800 mt-2 mb-8">
+            Simple, Safe & Stress-Free
+          </h2>
+
+          <div className="space-y-6">
+            {features.map((item, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition duration-300"
+              >
+                <div className="flex items-start gap-5">
+
+                  <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-2xl">
+                    {item.icon}
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-800">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-gray-600 mt-2 leading-7">
+                      {item.text}
+                    </p>
+                  </div>
+
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
 }

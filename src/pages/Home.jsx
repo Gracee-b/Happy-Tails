@@ -27,6 +27,7 @@ const HomePage = () => {
     <Working/>
     <Upload/>
     <Faq/>
+  
     </>
   )
 }

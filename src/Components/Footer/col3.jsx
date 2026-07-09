@@ -2,28 +2,56 @@ import React from "react";
 
 function Col3() {
   return (
-    <>
-      <div className="pl-8 text-left">
-        <h1 className="text-white font-semibold  text-2xl my-6 ">
-          SOCIAL UPDATES
-        </h1>
-        
-        <div className="grid flex justify-center grid-cols-4 space-x-2 ">
-          <div className=" cursor-pointer ">
-            <a href=""><i className="fab fa-twitter fa-2x "></i></a>
-          </div>
-          <div className=" cursor-pointer ">
-          <a href="https://www.linkedin.com/in/shivani-saraswat-0a35a6201/"><i  className="fab fa-linkedin-in fa-2x"></i></a>
-          </div>
-          <div className=" cursor-pointer ">
-          <a href="https://www.youtube.com/channel/UCpSwgaykeCn6zrpQzrHF6Kw"><i className="fab fa-youtube fa-2x"></i></a>
-          </div>
-          <div className=" cursor-pointer ">
-          <a href="https://www.facebook.com/profile.php?id=100010669330421"><i className="fab fa-facebook-f fa-2x"></i></a>
-          </div>
-        </div>
+    <div className="pl-8 text-left">
+      <h1 className="text-white font-bold text-3xl mb-6 border-l-4 border-blue-500 pl-4">
+        Follow Happy Tails
+      </h1>
+
+      <p className="text-gray-300 mb-8 leading-8">
+        Join our community to discover inspiring adoption stories,
+        pet care tips, rescue updates, and help more pets find
+        their forever homes.
+      </p>
+
+      <div className="flex space-x-6 text-white text-2xl">
+        <a
+          href="https://instagram.com/"
+          target="_blank"
+          rel="noreferrer"
+          className="w-14 h-14 bg-slate-700 rounded-full flex items-center justify-center hover:bg-pink-500 transition"
+        >
+          <i className="fab fa-instagram"></i>
+        </a>
+
+        <a
+          href="https://linkedin.com/"
+          target="_blank"
+          rel="noreferrer"
+          className="w-14 h-14 bg-slate-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition"
+        >
+          <i className="fab fa-linkedin-in"></i>
+        </a>
+
+        <a
+          href="https://youtube.com/"
+          target="_blank"
+          rel="noreferrer"
+          className="w-14 h-14 bg-slate-700 rounded-full flex items-center justify-center hover:bg-red-600 transition"
+        >
+          <i className="fab fa-youtube"></i>
+        </a>
+
+        <a
+          href="https://facebook.com/"
+          target="_blank"
+          rel="noreferrer"
+          className="w-14 h-14 bg-slate-700 rounded-full flex items-center justify-center hover:bg-blue-700 transition"
+        >
+          <i className="fab fa-facebook-f"></i>
+        </a>
       </div>
-    </>
+    </div>
   );
 }
+
 export default Col3;
